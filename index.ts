@@ -121,6 +121,19 @@ app.post("/mcp", async (req, res) => {
   }
 });
 
+// Handle GET / DELETE probes from ChatGPT (prevents 404 on endpoint check)
+app.get("/mcp", (_req, res) => {
+  res.status(405).set("Allow", "POST").json({
+    jsonrpc: "2.0",
+    error: { code: -32000, message: "Method not allowed. Use POST for Streamable HTTP MCP." },
+    id: null,
+  });
+});
+
+app.delete("/mcp", (_req, res) => {
+  res.status(405).set("Allow", "POST").end();
+});
+
 const PORT = Number(process.env.PORT) || 3000;
 app.listen(PORT, () => {
   console.log(`DialProof MCP server listening on port ${PORT}`);
